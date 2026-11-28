@@ -1,0 +1,11 @@
+{
+  "name": "openaa-domains",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "5.16.0"
+  }
+}

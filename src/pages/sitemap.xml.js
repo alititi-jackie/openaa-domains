@@ -1,0 +1,2 @@
+import domains from '../../domains.json';
+export function GET(){const paths=['','buying-guide/',...domains.map(d=>d.name.toLowerCase()+'/')];return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>https://alititi-jackie.github.io/openaa-domains/'+p+'</loc></url>').join('')+'</urlset>',{headers:{'Content-Type':'application/xml'}});}

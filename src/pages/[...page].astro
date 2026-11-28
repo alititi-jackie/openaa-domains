@@ -1,0 +1,8 @@
+---
+import domains from '../../domains.json';
+import { render } from '../render.mjs';
+export function getStaticPaths() {
+  return [undefined,'buying-guide',...domains.map(d=>d.name.toLowerCase())].map(page=>({params:{page}}));
+}
+---
+<Fragment set:html={render(domains, Astro.params.page || '')} />

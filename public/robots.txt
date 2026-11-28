@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alititi-jackie.github.io/openaa-domains/sitemap.xml
