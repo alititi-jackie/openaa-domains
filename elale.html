@@ -494,11 +494,21 @@ body{background:#f7f7f7;color:#18181b;padding:0!important;margin:0;min-height:10
           <h2>域名信息</h2>
           <p>这组域名可按需求单独沟通，也可以根据品牌规划组合购买。建议优先使用主域名做官网入口，其它域名可用于跳转、品牌保护、地区入口或专题页面。</p>
           <div class="domain-combo-row">
-            <a class="domain-combo-card" href="https://elale.com" target="_blank" rel="noopener noreferrer"><strong>Elale.com</strong><span>主品牌官网 / 国际化入口</span></a>
-            <a class="domain-combo-card" href="https://elale.cn" target="_blank" rel="noopener noreferrer"><strong>elale.cn</strong><span>中文市场入口 / 品牌保护</span></a>
+            <a class="domain-combo-card" href="https://elale.com" target="_blank" rel="noopener noreferrer"><strong>Elale.com</strong><span>主品牌官网 / 国际化入口</span><span class="domain-reg" data-reg="1998-11-07">1998 年注册 · <span class="js-age">28 年</span><span class="old-badge">老域名</span></span></a>
+            <a class="domain-combo-card" href="https://elale.cn" target="_blank" rel="noopener noreferrer"><strong>elale.cn</strong><span>中文市场入口 / 品牌保护</span><span class="domain-reg" data-reg="2025-07-21">2025 年注册 · <span class="js-age">1 年</span><span class="old-badge" hidden>老域名</span></span></a>
           </div>
         </article>
 
+        
+        <article class="template-card" data-reg="1998-11-07">
+          <h2>老域名优势</h2>
+          <p>Elale.com 注册于 1998 年，已有 <span class="js-age">28 年</span>历史。注册时间这么长的域名数量有限，是这个域名的一项稀缺优势：</p>
+          <ul class="old-points">
+            <li><strong>品牌有沉淀：</strong>注册历史悠久，显得品牌做得久、有实力，第一印象更可信。</li>
+            <li><strong>信任度更高：</strong>用户和合作伙伴面对一个存在多年的域名，更容易放心联系和交易。</li>
+            <li><strong>搜索更友好：</strong>搜索引擎更信任长期稳定注册的域名，新站用老域名上线，起步更稳。</li>
+          </ul>
+        </article>
         <article class="template-card">
           <h2>购买与咨询</h2>
           <div class="notice-box">
@@ -585,5 +595,23 @@ function filterDomains(type,event){const selected=type||'all';document.querySele
     document.querySelectorAll('[data-install]').forEach(function(b){b.hidden=true;});
   });
 })();
+</script>
+<style>
+.domain-reg{display:block;margin-top:5px;font-size:12px;color:#64748b;font-weight:400}
+.old-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:11px;font-weight:700}
+.old-badge[hidden]{display:none}
+.domain-card .domain-reg{margin-top:2px}
+.old-points{margin:10px 0 0;padding-left:18px;color:#475569;font-size:14px;line-height:1.75}
+</style>
+<script>
+document.querySelectorAll('[data-reg]').forEach(function(el){
+  var d = new Date(el.getAttribute('data-reg') + 'T00:00:00');
+  if (isNaN(d)) return;
+  var now = new Date();
+  var years = now.getFullYear() - d.getFullYear();
+  if (now.getMonth() < d.getMonth() || (now.getMonth() === d.getMonth() && now.getDate() < d.getDate())) years--;
+  el.querySelectorAll('.js-age').forEach(function(s){ s.textContent = years >= 1 ? years + ' 年' : '未满 1 年'; });
+  el.querySelectorAll('.old-badge').forEach(function(b){ b.hidden = years < 10; });
+});
 </script>
 </body></html>

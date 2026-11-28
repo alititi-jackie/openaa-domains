@@ -494,7 +494,7 @@ body{background:#f7f7f7;color:#18181b;padding:0!important;margin:0;min-height:10
           <h2>域名信息</h2>
           <p>这组域名可按需求单独沟通，也可以根据品牌规划组合购买。建议优先使用主域名做官网入口，其它域名可用于跳转、品牌保护、地区入口或专题页面。</p>
           <div class="domain-combo-row">
-            <a class="domain-combo-card" href="https://supergobuy.com" target="_blank" rel="noopener noreferrer"><strong>SuperGoBuy.com</strong><span>大型购物 / 折扣导购主站</span></a>
+            <a class="domain-combo-card" href="https://supergobuy.com" target="_blank" rel="noopener noreferrer"><strong>SuperGoBuy.com</strong><span>大型购物 / 折扣导购主站</span><span class="domain-reg" data-reg="2025-12-18">2025 年注册 · <span class="js-age">未满 1 年</span><span class="old-badge" hidden>老域名</span></span></a>
           </div>
         </article>
 
@@ -584,5 +584,23 @@ function filterDomains(type,event){const selected=type||'all';document.querySele
     document.querySelectorAll('[data-install]').forEach(function(b){b.hidden=true;});
   });
 })();
+</script>
+<style>
+.domain-reg{display:block;margin-top:5px;font-size:12px;color:#64748b;font-weight:400}
+.old-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:11px;font-weight:700}
+.old-badge[hidden]{display:none}
+.domain-card .domain-reg{margin-top:2px}
+.old-points{margin:10px 0 0;padding-left:18px;color:#475569;font-size:14px;line-height:1.75}
+</style>
+<script>
+document.querySelectorAll('[data-reg]').forEach(function(el){
+  var d = new Date(el.getAttribute('data-reg') + 'T00:00:00');
+  if (isNaN(d)) return;
+  var now = new Date();
+  var years = now.getFullYear() - d.getFullYear();
+  if (now.getMonth() < d.getMonth() || (now.getMonth() === d.getMonth() && now.getDate() < d.getDate())) years--;
+  el.querySelectorAll('.js-age').forEach(function(s){ s.textContent = years >= 1 ? years + ' 年' : '未满 1 年'; });
+  el.querySelectorAll('.old-badge').forEach(function(b){ b.hidden = years < 10; });
+});
 </script>
 </body></html>
