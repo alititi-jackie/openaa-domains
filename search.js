@@ -2,8 +2,19 @@
 (function(){
 var DOMAINS = [
  {
+  "name": "OpenAA.com",
+  "href": "/brand.html",
+  "desc": "OpenAA 品牌主站域名 · 美国华人生活平台",
+  "tags": [
+   "品牌",
+   "主站",
+   "华人平台"
+  ],
+  "cat": "品牌"
+ },
+ {
   "name": "Jozl.com/jozl.org",
-  "href": "jozl.html",
+  "href": "/jozl.html",
   "desc": "简短易记，品牌可塑性强。适合个人品牌、科技项目、生活方式平台或内容网站，具备长期打造国际化品牌的潜力。",
   "tags": [
    "品牌型",
@@ -14,7 +25,7 @@ var DOMAINS = [
  },
  {
   "name": "NumberMobi.com/numbermobile.com",
-  "href": "numbermobi.html",
+  "href": "/numbermobi.html",
   "desc": "Number（号码）+ Mobi（手机），一看就懂是做号码的。适合手机靓号选号、号码交易、通信服务类项目，目前正用于美国手机靓号站。",
   "tags": [
    "品牌型",
@@ -25,7 +36,7 @@ var DOMAINS = [
  },
  {
   "name": "OpenOMG.com",
-  "href": "openomg.html",
+  "href": "/openomg.html",
   "desc": "Open（打开）+ OMG（Oh My God），打开就是惊奇。适合奇闻趣事、娱乐资讯、科技新奇、自然奇观等内容品牌，全球都懂，听一遍就能拼对。",
   "tags": [
    "内容媒体",
@@ -36,7 +47,7 @@ var DOMAINS = [
  },
  {
   "name": "HelloNewYork.org",
-  "href": "hellonewyork.html",
+  "href": "/hellonewyork.html",
   "desc": "纽约城市名直白好记，适合纽约城市生活导航、本地资讯、旅游攻略、社区服务或城市生活平台。",
   "tags": [
    "纽约生活",
@@ -47,7 +58,7 @@ var DOMAINS = [
  },
  {
   "name": "Meihuaren.com",
-  "href": "meihuaren.html",
+  "href": "/meihuaren.html",
   "desc": "直观表达“美华人/美国华人”概念，定位清晰，适合美国华人生活资讯、社区服务、分类信息、招聘租房或本地生活平台。",
   "tags": [
    "美国华人",
@@ -58,7 +69,7 @@ var DOMAINS = [
  },
  {
   "name": "Elale.com/elale.cn",
-  "href": "elale.html",
+  "href": "/elale.html",
   "desc": "发音柔和，简短有品牌感，适合女性消费、时尚美妆、生活方式、跨境电商或新消费品牌，.com 与 .cn 组合更利于品牌保护。",
   "tags": [
    "品牌型",
@@ -69,7 +80,7 @@ var DOMAINS = [
  },
  {
   "name": "OneGoBuy.com",
-  "href": "onegobuy.html",
+  "href": "/onegobuy.html",
   "desc": "含义接近“一站式购买 / 一次搞定购物”，适合跨境电商、代购平台、导购网站、优惠信息站或综合购物服务品牌。",
   "tags": [
    "购物电商",
@@ -80,7 +91,7 @@ var DOMAINS = [
  },
  {
   "name": "SuperGoBuy.com",
-  "href": "supergobuy.html",
+  "href": "/supergobuy.html",
   "desc": "名字积极有冲击力，适合大型购物平台、折扣站、导购联盟、海外仓服务或跨境电商品牌，容易传达“更强、更快、更好买”。",
   "tags": [
    "购物电商",
@@ -91,7 +102,7 @@ var DOMAINS = [
  },
  {
   "name": "Bobaup.com",
-  "href": "bobaup.html",
+  "href": "/bobaup.html",
   "desc": "Boba 直指珍珠奶茶与饮品文化，Up 代表升级和增长。适合奶茶品牌、饮品连锁、餐饮加盟、外卖饮品平台或年轻化消费品牌。",
   "tags": [
    "奶茶饮品",
@@ -102,7 +113,7 @@ var DOMAINS = [
  },
  {
   "name": "FoxToday.com",
-  "href": "foxtoday.html",
+  "href": "/foxtoday.html",
   "desc": "名字具有媒体感和时效感，适合新闻资讯、热点内容、科技观察、商业资讯或垂直内容平台，易于打造每日更新型品牌。",
   "tags": [
    "新闻资讯",
@@ -113,7 +124,7 @@ var DOMAINS = [
  },
  {
   "name": "OpenDTV.com",
-  "href": "opendtv.html",
+  "href": "/opendtv.html",
   "desc": "DTV 可关联数字电视、视频内容、直播平台或开放媒体技术。适合影视资讯、流媒体导航、电视应用、内容分发或影音工具项目。",
   "tags": [
    "视频媒体",
@@ -124,7 +135,7 @@ var DOMAINS = [
  },
  {
   "name": "JoyHush.com",
-  "href": "joyhush.html",
+  "href": "/joyhush.html",
   "desc": "带有快乐、安静、治愈感的品牌气质，适合情绪陪伴、轻社交、生活方式、礼品、睡眠放松或年轻化内容社区。",
   "tags": [
    "生活方式",
@@ -135,7 +146,7 @@ var DOMAINS = [
  },
  {
   "name": "HelloKu.com",
-  "href": "helloku.html",
+  "href": "/helloku.html",
   "desc": "Hello 开头亲和力强，Ku 简短有记忆点。适合工具站、社区产品、AI 助手、个人主页、知识库或年轻化互联网品牌。",
   "tags": [
    "品牌型",
@@ -146,7 +157,7 @@ var DOMAINS = [
  },
  {
   "name": "HelloAs.com",
-  "href": "helloas.html",
+  "href": "/helloas.html",
   "desc": "简洁、友好、开放感强，适合 AI 助手、在线服务、SaaS 工具、问答平台、学习社区或品牌入口网站。",
   "tags": [
    "品牌型",
@@ -157,7 +168,7 @@ var DOMAINS = [
  },
  {
   "name": "SeekRoam.com",
-  "href": "seekroam.html",
+  "href": "/seekroam.html",
   "desc": "Seek 代表探索，Roam 代表漫游旅行，适合旅行攻略、户外探索、数字游民、路线规划、酒店民宿或跨境生活平台。",
   "tags": [
    "旅行",
@@ -168,7 +179,7 @@ var DOMAINS = [
  },
  {
   "name": "69Nav.com",
-  "href": "69nav.html",
+  "href": "/69nav.html",
   "desc": "数字加 Nav 组合直观好记，适合导航站、网址大全、工具导航、资源聚合、垂直行业导航或流量入口型网站。",
   "tags": [
    "导航站",
@@ -179,7 +190,7 @@ var DOMAINS = [
  },
  {
   "name": "FengShiZuPu.com/fengshizupu.cn",
-  "href": "fengshizupu.html",
+  "href": "/fengshizupu.html",
   "desc": "“冯氏族谱”含义明确，适合冯氏家族文化、族谱整理、寻根问祖、宗亲交流、家族资料库或姓氏文化平台。",
   "tags": [
    "拼音中文",
@@ -190,7 +201,7 @@ var DOMAINS = [
  },
  {
   "name": "ChinaBSR.org/cnbsr.org",
-  "href": "chinabsr.html",
+  "href": "/chinabsr.html",
   "desc": ".org 属性适合机构、协会、研究组织或公益项目。China/CN 组合有地域与组织感，适合行业联盟、研究中心、公益组织或标准化项目。",
   "tags": [
    "组织机构",
@@ -201,7 +212,7 @@ var DOMAINS = [
  },
  {
   "name": "LuckyNumberUSA.com",
-  "href": "luckynumberusa.html",
+  "href": "/luckynumberusa.html",
   "desc": "定位清晰，直指美国幸运号码、手机靓号、车牌号、吉祥号码等业务，适合号码展示、号码交易或全美号码服务平台。",
   "tags": [
    "幸运号码",
@@ -212,7 +223,7 @@ var DOMAINS = [
  },
  {
   "name": "Amani.love",
-  "href": "amani-love.html",
+  "href": "/amani-love.html",
   "desc": "Amani 发音优雅，.love 后缀情感属性强，适合婚恋、情感咨询、礼品、女性品牌、情侣社区或具有温度的生活方式项目。",
   "tags": [
    "情感品牌",
@@ -223,7 +234,7 @@ var DOMAINS = [
  },
  {
   "name": "ASA.vip",
-  "href": "asa-vip.html",
+  "href": "/asa-vip.html",
   "desc": "三字母短域名，简洁稀缺，.vip 后缀适合会员、私域、俱乐部、高端服务、短链接或品牌专属入口。",
   "tags": [
    "三字母",
@@ -234,7 +245,7 @@ var DOMAINS = [
  },
  {
   "name": "MockDMVTest.com",
-  "href": "mockdmvtest.html",
+  "href": "/mockdmvtest.html",
   "desc": "Mock DMV Test 的完整英文词组域名，就是「模拟驾考练习」本身。适合驾考题库、模拟考试、考试指南和驾驶教育项目，一看就懂，听一遍就能拼对。",
   "tags": [
    "品牌型",
@@ -270,7 +281,7 @@ ready(function(){
   var panel = document.createElement('div'); panel.className = 'domain-search-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '搜索域名');
   var inputRow = document.createElement('div'); inputRow.className = 'domain-search-inputrow';
   var input = document.createElement('input'); input.className = 'domain-search-input'; input.type = 'search';
-  input.placeholder = '搜索域名，如 jozl、购物、视频…'; input.setAttribute('aria-label', '搜索域名');
+  input.placeholder = '搜索域名，如 OpenAA、购物、视频…'; input.setAttribute('aria-label', '搜索域名');
   inputRow.appendChild(input);
   var results = document.createElement('div'); results.className = 'domain-search-results';
   panel.appendChild(inputRow); panel.appendChild(results);
