@@ -493,4 +493,5 @@ function filterDomains(type,event){const selected=type||'all';document.querySele
 <script>
 (function(){var b=document.querySelector('[data-sites-btn]'),m=document.getElementById('sitesMenu');if(!b||!m)return;function close(){m.hidden=true;b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});m.addEventListener('click',function(e){if(e.target.closest('a'))close()})})();
 </script>
+<script src="/search.js"></script>
 </body></html>
