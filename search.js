@@ -324,3 +324,62 @@ ready(function(){
   actions.insertBefore(btn, actions.firstChild);
 });
 })();
+
+// 顶部导航加载进度条：点击同源站内链接时触发，与上方搜索逻辑独立、互不干扰。
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var track = null, bar = null, timer = null;
+  function ensure(){
+    if(track) return;
+    var style = document.createElement('style');
+    style.textContent = [
+      '.nav-progress-track{position:fixed;top:0;left:0;width:100%;height:3px;background:rgba(37,99,235,0.15);z-index:2147483647;pointer-events:none;opacity:0}',
+      '.nav-progress-track.on{opacity:1}',
+      '.nav-progress-bar{height:100%;width:0;background:#2563eb}',
+      '.nav-progress-bar.go{transition:width 5s cubic-bezier(0.1, 0.6, 0.2, 1);width:70%}'
+    ].join('');
+    document.head.appendChild(style);
+    track = document.createElement('div'); track.className = 'nav-progress-track'; track.setAttribute('aria-hidden', 'true');
+    bar = document.createElement('div'); bar.className = 'nav-progress-bar';
+    track.appendChild(bar);
+    document.body.appendChild(track);
+  }
+  function reset(){
+    if(timer){ clearTimeout(timer); timer = null; }
+    if(!track) return;
+    track.classList.remove('on');
+    bar.classList.remove('go');
+    bar.style.width = '0';
+  }
+  function start(){
+    ensure();
+    if(!track) return;
+    reset();
+    track.classList.add('on');
+    void bar.offsetWidth;
+    bar.style.width = '';
+    bar.classList.add('go');
+    timer = setTimeout(reset, 10000);
+  }
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented) return;
+    if(e.button !== undefined && e.button !== 0) return;
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var el = e.target;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if(!a) return;
+    if(a.target && a.target !== '_self') return;
+    if(a.hasAttribute('download')) return;
+    var raw = a.getAttribute('href') || '';
+    if(!raw || raw.charAt(0) === '#') return;
+    var url;
+    try { url = new URL(a.href, window.location.href); } catch(err){ return; }
+    if(url.protocol !== 'http:' && url.protocol !== 'https:') return;
+    if(url.origin !== window.location.origin) return;
+    if(url.pathname === window.location.pathname && url.search === window.location.search) return;
+    start();
+  }, true);
+  window.addEventListener('pageshow', reset);
+  function ready(fn){ if(document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(ensure);
+})();
