@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -23,6 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Sync shared UI and PWA
+        run: python3 scripts/sync-ui.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
