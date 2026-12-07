@@ -257,7 +257,7 @@ var DOMAINS = [
 ];
 function ready(fn){ if(document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
 ready(function(){
-  var actions = document.querySelector('.header-actions');
+  var actions = document.querySelector('.oa-actions, .header-actions');
   if(!actions) return;
   var style = document.createElement('style');
   style.textContent = [
@@ -311,7 +311,7 @@ ready(function(){
     });
   }
   var btn = document.createElement('button');
-  btn.className = 'share-button'; btn.type = 'button';
+  btn.className = actions.classList.contains('oa-actions') ? 'oa-icon' : 'share-button'; btn.type = 'button';
   btn.setAttribute('aria-label', '搜索域名'); btn.title = '搜索域名';
   btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>';
   function openSearch(){ backdrop.classList.add('open'); panel.classList.add('open'); render(input.value); setTimeout(function(){ input.focus(); }, 30); }
