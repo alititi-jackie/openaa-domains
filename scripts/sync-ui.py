@@ -1,6 +1,6 @@
 import pathlib, urllib.request, json, re
 root=pathlib.Path('.')
-revision='2267d968b06773490db2b9af9c9be799f7078f4b'
+revision='0b35e9328990805a68653f4fa0a7889ddb5d4e17'
 def get(p):
     return urllib.request.urlopen('https://raw.githubusercontent.com/alititi-jackie/openaa-ui/'+revision+'/'+p,timeout=30).read()
 def save(p,b):
