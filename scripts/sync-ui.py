@@ -1,6 +1,6 @@
 import pathlib, urllib.request, json, re
 root=pathlib.Path('.')
-revision='4864c1046b8fe8b1eb963f11da34946c8fc48665'
+revision='271679ef3049ca990d5f5027c4ff890a2559221f'
 def get(p):
     return urllib.request.urlopen('https://raw.githubusercontent.com/alititi-jackie/openaa-ui/'+revision+'/'+p,timeout=30).read()
 def save(p,b):
@@ -13,7 +13,7 @@ m=json.loads(get('pwa/manifest.template.json'));m.update(name='OpenAA 域名馆'
 save('site.webmanifest',json.dumps(m,ensure_ascii=False,indent=2).encode())
 save('sw.js',get('pwa/sw.js'))
 sites=json.loads(get('sites.json'))
-links=''.join('<a href="'+s['url']+'" target="_blank" rel="noopener noreferrer">'+s['label']+'</a>' for s in sites)
+links=''.join('<a href="'+s['url']+'"'+(' aria-current="page"' if s['id']=='domains' else ' target="_blank" rel="noopener noreferrer"')+'>'+s['label']+'</a>' for s in sites)
 count=0
 for p in root.rglob('*.html'):
     if any(x.startswith('.') for x in p.parts):continue
