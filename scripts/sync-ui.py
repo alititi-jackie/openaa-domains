@@ -1,11 +1,11 @@
 import pathlib, urllib.request, json, re
 root=pathlib.Path('.')
-revision='0b35e9328990805a68653f4fa0a7889ddb5d4e17'
+revision='4864c1046b8fe8b1eb963f11da34946c8fc48665'
 def get(p):
     return urllib.request.urlopen('https://raw.githubusercontent.com/alititi-jackie/openaa-ui/'+revision+'/'+p,timeout=30).read()
 def save(p,b):
     p=root/p;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
-for p in ['tokens.css','layout.css','header.css','footer.css','install.css','scripts/install.js','scripts/actions.js','sites.json','icons/grid.svg','icons/share.svg']:
+for p in ['floating-navigation.css','floating-navigation.js','tokens.css','layout.css','header.css','footer.css','install.css','scripts/install.js','scripts/actions.js','sites.json','icons/grid.svg','icons/share.svg']:
     save('openaa-ui/'+p,get(p))
 for p in ['logo.png','logo.webp','favicon.ico','favicon/apple-touch-icon.png','favicon/android-chrome-192x192.png','favicon/android-chrome-512x512.png']:
     save(p,get('assets/brand/'+p))
@@ -18,6 +18,9 @@ count=0
 for p in root.rglob('*.html'):
     if any(x.startswith('.') for x in p.parts):continue
     s=p.read_text()
+    if '</head>' in s and '/openaa-ui/floating-navigation.js' not in s:
+        s=s.replace('</head>','<link rel="stylesheet" href="/openaa-ui/floating-navigation.css"><script defer src="/openaa-ui/floating-navigation.js"></script></head>',1)
+        p.write_text(s)
     if 'class="site-header"' not in s:continue
     s=s.replace('<html lang="zh-CN">','<html lang="zh-CN" class="oa-layout">',1)
     s=re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>','',s)
