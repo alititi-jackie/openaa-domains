@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -26,6 +26,41 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Sync shared UI and PWA
         run: python3 scripts/sync-ui.py
+      - name: Validate domain gallery
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          pages=[p for p in Path('.').rglob('*.html') if '<header class="oa-header">' in p.read_text()]
+          assert len(pages)>1
+          for p in pages:
+              html=p.read_text()
+              assert html.count('data-find-domain')==1 and html.count('id="share-page"')==1,p
+              assert '<nav class="oa-menu" id="sitesMenu" hidden><a' in html,p
+              assert '/openaa-ui/themes/theme.js' in html,p
+          print('Validated',len(pages),'pages')
+          PY
+          npm install --prefix "$RUNNER_TEMP/domain-check" --no-save playwright@1.55.1
+          python3 -m http.server 8091 >/dev/null 2>&1 &
+          cd "$RUNNER_TEMP/domain-check"
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const b=await chromium.launch({channel:'chrome'});
+          for(const width of [390,1440]){
+            const p=await b.newPage({viewport:{width,height:900},serviceWorkers:'block'});
+            await p.goto('http://localhost:8091/',{waitUntil:'domcontentloaded'});
+            await p.click('[data-sites-btn]');assert(await p.locator('#sitesMenu').isVisible());
+            await p.click('[data-find-domain]');await p.fill('input[name=q]','NumberMobi');
+            assert.equal(await p.locator('.domain-card:visible').count(),1);
+            await p.goto('http://localhost:8091/jozl.html',{waitUntil:'domcontentloaded'});
+            await p.click('[data-find-domain]');await p.fill('input[name=q]','OpenOMG');
+            await p.press('input[name=q]','Enter');await p.waitForSelector('.domain-card:visible');
+            assert.equal(await p.locator('.domain-card:visible').count(),1);
+            await p.close();
+          }
+          await b.close();
+          JS
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

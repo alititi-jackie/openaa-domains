@@ -1,0 +1,7 @@
+html.oa-layout .jozl-domain-main{box-sizing:border-box;width:100%;max-width:var(--oa-content);margin-inline:auto;padding-inline:var(--oa-gutter)}
+.domain-glass{display:block;width:15px;height:15px;box-sizing:border-box;border:1.8px solid currentColor;border-radius:50%;position:relative}
+.domain-glass::after{content:"";position:absolute;width:7px;height:2px;background:currentColor;right:-5px;bottom:-3px;transform:rotate(45deg)}
+.domain-search-panel{box-sizing:border-box;max-width:var(--oa-content);margin:auto;padding:12px var(--oa-gutter);background:var(--oa-surface);color:var(--oa-text)}
+.domain-search-panel form{display:flex;gap:8px}.domain-search-panel input{min-width:0;flex:1}
+.domain-card[hidden],.domain-search-panel[hidden]{display:none!important}
+html.oa-layout .domain-card{background:var(--oa-surface);color:var(--oa-text);border-color:var(--oa-border)}
