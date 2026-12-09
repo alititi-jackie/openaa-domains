@@ -51,9 +51,11 @@ jobs:
             const p=await b.newPage({viewport:{width,height:900},serviceWorkers:'block'});
             await p.goto('http://localhost:8091/',{waitUntil:'domcontentloaded'});
             await p.click('[data-sites-btn]');assert(await p.locator('#sitesMenu').isVisible());
+            assert.equal(await p.getByRole('button',{name:'搜索域名',exact:true}).count(),1);
             await p.click('[data-find-domain]');await p.fill('input[name=q]','NumberMobi');
             assert.equal(await p.locator('.domain-card:visible').count(),1);
             await p.goto('http://localhost:8091/jozl.html',{waitUntil:'domcontentloaded'});
+            assert.equal(await p.getByRole('button',{name:'搜索域名',exact:true}).count(),1);
             await p.click('[data-find-domain]');await p.fill('input[name=q]','OpenOMG');
             await p.press('input[name=q]','Enter');await p.waitForSelector('.domain-card:visible');
             assert.equal(await p.locator('.domain-card:visible').count(),1);

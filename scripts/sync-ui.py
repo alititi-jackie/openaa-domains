@@ -35,7 +35,9 @@ for p in root.rglob('*.html'):
     s=re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>','',s)
     head=''.join('<link rel="stylesheet" href="/openaa-ui/'+x+'.css">' for x in ['tokens','layout','header','footer','navigation','controls','content','feedback','progress','install'])
     head+='<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script src="/openaa-ui/scripts/install.js" defer></script><script src="/openaa-ui/toast.js" defer></script><script src="/openaa-ui/progress.js" defer></script>'
-    head+='<link rel="stylesheet" href="/openaa-ui/themes/theme.css"><link rel="stylesheet" href="/domain-ui.css"><script src="/openaa-ui/themes/config.js"></script><script src="/openaa-ui/themes/theme.js"></script><script defer src="/domain-search.js"></script>'
+    head+='<link rel="stylesheet" href="/openaa-ui/themes/theme.css"><link rel="stylesheet" href="/domain-ui.css"><script src="/openaa-ui/themes/config.js"></script><script src="/openaa-ui/themes/theme.js"></script>'
+    s=s.replace('<script src="/search.js"></script>','')
+    head+='<script defer src="/search.js"></script>'
     s=s.replace('</head>',head+'</head>',1)
     s,n=re.subn(r'<header class="site-header".*?</header>',lambda _:header,s,count=1,flags=re.S)
     assert n==1,p
