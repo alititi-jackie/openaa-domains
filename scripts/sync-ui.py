@@ -1,11 +1,11 @@
 import pathlib, urllib.request, json, re
 root=pathlib.Path('.')
-revision='7fba4484dbc71f25091b64096803eb71720e1990'
+revision='78ab4aec02c18c3bc46161b0d58d45519c1eaec2'  # openaa-ui 0.24.1
 def get(p):
     return urllib.request.urlopen('https://raw.githubusercontent.com/alititi-jackie/openaa-ui/'+revision+'/'+p,timeout=30).read()
 def save(p,b):
     p=root/p;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
-for p in ['floating-navigation.css','floating-navigation.js','tokens.css','layout.css','header.css','footer.css','navigation.css','controls.css','content.css','feedback.css','toast.js','progress.css','progress.js','install.css','scripts/install.js','scripts/actions.js','sites.json','themes/config.json','themes/theme.js','themes/theme.css','icons/grid.svg','icons/share.svg']:
+for p in ['subnav.css','dialog.css','dialog.js','lightbox.css','lightbox.js','floating-navigation.css','floating-navigation.js','tokens.css','layout.css','header.css','footer.css','navigation.css','controls.css','content.css','feedback.css','toast.js','progress.css','progress.js','install.css','scripts/install.js','scripts/actions.js','sites.json','themes/config.json','themes/theme.js','themes/theme.css','icons/grid.svg','icons/share.svg']:
     save('openaa-ui/'+p,get(p))
 for p in ['logo.png','logo.webp','favicon.ico','favicon/apple-touch-icon.png','favicon/android-chrome-192x192.png','favicon/android-chrome-512x512.png']:
     save(p,get('assets/brand/'+p))
@@ -13,7 +13,7 @@ m=json.loads(get('pwa/manifest.template.json'));m.update(name='OpenAA 域名馆'
 save('site.webmanifest',json.dumps(m,ensure_ascii=False,indent=2).encode())
 save('sw.js',get('pwa/sw.js'))
 sites=json.loads(get('sites.json'))
-links=''.join('<a href="'+s['url']+'"'+(' aria-current="page"' if s['id']=='domains' else ' target="_blank" rel="noopener noreferrer"')+'>'+s['label']+'</a>' for s in sites)
+links=''.join('<a href="'+s['url']+'"'+(' aria-current="page"' if s['id']=='domains' else '')+'>'+s['label']+'</a>' for s in sites)
 header=get('templates/header.html').decode().replace('<a class="oa-brand">','<a class="oa-brand" href="/" aria-label="OpenAA 域名馆首页">').replace('<small></small>','<small>域名馆</small>')
 header=header.replace('<div class="oa-actions">','<div class="oa-actions"><button type="button" class="oa-icon" data-find-domain aria-label="搜索域名" title="搜索域名"><span class="domain-glass" aria-hidden="true"></span></button>')
 header=header.replace('aria-label="OpenAA 家族站点"></button>', 'aria-label="OpenAA 家族站点">'+(root/'openaa-ui/icons/grid.svg').read_text()+'</button>')
@@ -33,7 +33,8 @@ for p in root.rglob('*.html'):
     if 'class="site-header"' not in s:continue
     s=s.replace('<html lang="zh-CN">','<html lang="zh-CN" class="oa-layout">',1)
     s=re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>','',s)
-    head=''.join('<link rel="stylesheet" href="/openaa-ui/'+x+'.css">' for x in ['tokens','layout','header','footer','navigation','controls','content','feedback','progress','install'])
+    head=''.join('<link rel="stylesheet" href="/openaa-ui/'+x+'.css">' for x in ['tokens','layout','header','footer','navigation','subnav','controls','content','feedback','dialog','lightbox','progress','install'])
+    head+='<script src="/openaa-ui/dialog.js" defer></script><script src="/openaa-ui/lightbox.js" defer></script>'
     head+='<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script src="/openaa-ui/scripts/install.js" defer></script><script src="/openaa-ui/toast.js" defer></script><script src="/openaa-ui/progress.js" defer></script>'
     head+='<link rel="stylesheet" href="/openaa-ui/themes/theme.css"><link rel="stylesheet" href="/domain-ui.css"><script src="/openaa-ui/themes/config.js"></script><script src="/openaa-ui/themes/theme.js"></script>'
     s=s.replace('<script src="/search.js"></script>','')
@@ -45,7 +46,8 @@ for p in root.rglob('*.html'):
         local=re.search(r'<nav[^>]+aria-label="页脚导航"[^>]*>(.*?)</nav>',match[0],re.S)
         copy=re.search(r'<p class="uft-copy">(.*?)</p>',match[0],re.S)
         assert local and copy,p
-        return footer.replace('aria-label="页脚导航"></nav>','aria-label="页脚导航">'+local[1]+'</nav>').replace('aria-label="OpenAA 家族站点"></nav>','aria-label="OpenAA 家族站点">'+links+'</nav>').replace('class="oa-footer-copy"></p>','class="oa-footer-copy">'+copy[1]+'</p>')
+        local_row=local[1].replace(' target="_blank" rel="noopener"','')
+        return footer.replace('aria-label="页脚导航"></nav>','aria-label="页脚导航">'+local_row+'</nav>').replace('aria-label="OpenAA 家族站点"></nav>','aria-label="OpenAA 家族站点">'+links+'</nav>').replace('class="oa-footer-copy"></p>','class="oa-footer-copy">'+copy[1]+'</p>')
     s,n=re.subn(r'<footer class="uft".*?</footer>',build_footer,s,count=1,flags=re.S)
     assert n==1,p
     s,n=re.subn(r'  var deferred=null;\s*window.addEventListener\(\'beforeinstallprompt\'.*?window.addEventListener\(\'appinstalled\',function\(\)\{.*?\n  \}\);','',s,flags=re.S)
