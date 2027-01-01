@@ -8,6 +8,7 @@
  trigger.setAttribute('aria-controls',panel.id);
  const input=panel.querySelector('input');
  const cards=[...document.querySelectorAll('.domain-card[data-category]')];
+ const brand=document.querySelector('[data-brand-domain]');
  const local=cards.length>0;
  let category='all';
  function open(show){panel.hidden=!show;trigger.setAttribute('aria-expanded',String(show));if(show)input.focus()}
@@ -17,6 +18,7 @@
    card.hidden=!(category==='all'||card.dataset.category.split(/\s+/).includes(category))||!words.every(word=>card.textContent.toLowerCase().includes(word));
    if(!card.hidden)count++;
   }
+  if(brand){const show=(category==='all'||brand.dataset.category.split(/\s+/).includes(category))&&words.every(word=>brand.textContent.toLowerCase().includes(word));brand.hidden=!show;brand.style.display=show?'flex':'none';if(show)count++;}
   panel.querySelector('output').textContent=term?('找到 '+count+' 个域名'):'';
  }
  open(false);trigger.onclick=()=>open(panel.hidden);
